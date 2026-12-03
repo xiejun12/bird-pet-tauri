@@ -1,17 +1,17 @@
 [package]
-name = "seven-paws"
+name = "birdpet"
 version = "0.6.0"
-description = "7paws desktop cat companion"
+description = "BirdPet desktop companion"
 authors = ["7paws"]
 license = "MIT"
 edition = "2021"
 
 [lib]
-name = "seven_paws_lib"
+name = "birdpet_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [[bin]]
-name = "7paws"
+name = "birdpet"
 path = "src/main.rs"
 
 [features]
