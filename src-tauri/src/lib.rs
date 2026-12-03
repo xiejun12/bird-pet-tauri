@@ -61,7 +61,7 @@ fn configure_win7_runtime() {
         let profile = std::env::var_os("LOCALAPPDATA")
             .map(std::path::PathBuf::from)
             .unwrap_or_else(|| dir.to_path_buf())
-            .join("7paws")
+            .join("BirdPet")
             .join("EBWebView-Win7");
         let _ = std::fs::create_dir_all(&profile);
         std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", profile);
@@ -104,7 +104,7 @@ fn acquire_single_instance(retry_until_available: bool) -> Option<SingleInstance
     };
     use windows_sys::Win32::System::Threading::CreateMutexW;
 
-    let name: Vec<u16> = "Local\\com.qoder.7paws.SingleInstance\0"
+    let name: Vec<u16> = "Local\\com.birdpet.desktop.SingleInstance\0"
         .encode_utf16()
         .collect();
     let deadline = Instant::now() + Duration::from_secs(15);
@@ -114,7 +114,7 @@ fn acquire_single_instance(retry_until_available: bool) -> Option<SingleInstance
         }
         let handle: HANDLE = unsafe { CreateMutexW(std::ptr::null(), 1, name.as_ptr()) };
         if handle.is_null() {
-            eprintln!("failed to create the 7paws single-instance mutex");
+            eprintln!("failed to create the BirdPet single-instance mutex");
             return None;
         }
         let error = unsafe { GetLastError() };
@@ -762,7 +762,7 @@ fn show_settings_window_blocking(app: &AppHandle) {
         "settings",
         tauri::WebviewUrl::App("settings.html".into()),
     )
-    .title("7paws")
+    .title("BirdPet")
     .inner_size(SETTINGS_WIDTH, SETTINGS_HEIGHT)
     .resizable(false)
     .decorations(false)
@@ -867,7 +867,7 @@ fn delete_custom_cat(app: AppHandle, state: State<'_, AppState>, id: String) -> 
 fn get_mcp_command() -> String {
     std::env::current_exe()
         .map(|p| p.to_string_lossy().to_string())
-        .unwrap_or_else(|_| "7paws.exe".to_string())
+        .unwrap_or_else(|_| "birdpet.exe".to_string())
 }
 
 #[tauri::command]
