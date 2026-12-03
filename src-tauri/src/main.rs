@@ -3,7 +3,7 @@
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|argument| argument == "--mcp") {
-        seven_paws_lib::run_mcp_stdio();
+        birdpet_lib::run_mcp_stdio();
         return;
     }
     #[cfg(windows)]
@@ -12,10 +12,10 @@ fn main() {
             .get(index + 1)
             .and_then(|value| value.parse::<u32>().ok())
         {
-            seven_paws_lib::wait_for_process_exit(process_id);
-            seven_paws_lib::run_after_restart();
+            birdpet_lib::wait_for_process_exit(process_id);
+            birdpet_lib::run_after_restart();
             return;
         }
     }
-    seven_paws_lib::run()
+    birdpet_lib::run()
 }
